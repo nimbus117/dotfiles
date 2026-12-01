@@ -95,8 +95,17 @@ PHP
 Setup Basic Typescript Project
 ------------------------------
 
+For now Install typescript 6 to to keep eslint happy - https://dev.to/dev_encyclopedia/why-your-typescript-7-upgrade-broke-eslint-ts-jest-and-ts-morph-385k
 `npm init`
-`npm install typescript prettier ts-node -D`
+`npm install typescript@^6.0.3 prettier tsx -D`
+`npx tsc --init`
+`npm init @eslint/config@latest`
+`git init`
+
+Original
+
+`npm init`
+`npm install typescript prettier tsx -D`
 `npx tsc --init`
 `npm init @eslint/config@latest`
 `git init`
