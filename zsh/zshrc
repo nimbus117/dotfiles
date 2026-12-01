@@ -137,6 +137,9 @@ sshadd() { eval $(ssh-agent); ssh-add }
 # run a command in the background
 background() { nohup $* &>/dev/null & }
 
+# get public IP
+publicip() { curl icanhazip.com }
+
 # make a folder and cd into it
 mk() { mkdir -p $1; cd $1 }
 
