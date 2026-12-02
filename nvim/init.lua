@@ -1,3 +1,24 @@
+-- functions {{{
+-- default options for keymaps
+local function defaultOpts(opts)
+	local defaults = { noremap = true, silent = true }
+	for k, v in pairs(opts) do
+		defaults[k] = v
+	end
+	return defaults
+end
+
+-- close tab and go to previous
+local function closeTab()
+	if vim.fn.tabpagenr() < vim.fn.tabpagenr("$") and vim.fn.tabpagenr() > 1 then
+		vim.cmd("tabclose")
+		vim.cmd("normal gT")
+	elseif vim.fn.tabpagenr("$") > 1 then
+		vim.cmd("tabclose")
+	end
+end
+-- }}}
+
 -- options {{{
 local set = vim.opt
 
@@ -44,23 +65,12 @@ vim.g.maplocalleader = "\\"
 
 local kmap = vim.keymap.set
 
-local function defaultOpts(opts)
-	local defaults = { noremap = true, silent = true }
-	if opts == nil then
-		opts = {}
-	end
-	for k, v in pairs(opts) do
-		defaults[k] = v
-	end
-	return defaults
-end
-
 -- insert mode mappings
-kmap("i", "jk", "<esc>")
+kmap("i", "jk", "<esc>", { desc = "Exit insert mode with jk" })
 
 -- command mode mappings
-kmap("c", "<c-n>", "<down>")
-kmap("c", "<c-p>", "<up>")
+kmap("c", "<c-n>", "<down>", { desc = "Scroll next commands with c_n" })
+kmap("c", "<c-p>", "<up>", { desc = "Scroll previous commands with c_p" })
 
 -- normal mode mappings
 kmap(
@@ -76,6 +86,9 @@ kmap(
 	"&ft == 'netrw' ? ':Rexplore<cr>' : ':Explore<cr>'",
 	defaultOpts({ desc = "Toggle netrw", expr = true })
 )
+kmap("n", "<leader>gd", ":DiffviewOpen<cr>", defaultOpts({ desc = "Open git diff in new tab" }))
+kmap("n", "<leader>gl", ":tab Git log %<cr>", defaultOpts({ desc = "Open git log of current file in new tab" }))
+kmap("n", "<leader>gs", ":tab Git<cr>", defaultOpts({ desc = "Open git status in new tab" }))
 kmap("n", "<leader>i", ":setlocal list!<cr>:setlocal list?<cr>", defaultOpts({ desc = "Toggle invisibles" }))
 kmap("n", "<leader>l", ":setlocal wrap!<cr>:setlocal wrap?<cr>", defaultOpts({ desc = "Toggle line wrapping" }))
 kmap(
@@ -98,6 +111,7 @@ kmap(
 )
 kmap("n", "<leader>sp", ":setlocal spell!<cr>:setlocal spell?<cr>", defaultOpts({ desc = "Toggle spell checking" }))
 kmap("n", "<leader>ss", ":source .vimsess<cr>", defaultOpts({ desc = "Source the session saved in .vimsess" }))
+kmap("n", "<leader>tc", closeTab, defaultOpts({ desc = "Close current tab" }))
 kmap("n", "<leader>tn", ":tabnew<cr>", defaultOpts({ desc = "Open new tab" }))
 kmap("n", "<leader>to", ":tabonly<cr>", defaultOpts({ desc = "Close all other tabs" }))
 kmap("n", "<leader>w", "<c-w>", defaultOpts({ desc = "Same as CTRL-w" }))
@@ -105,17 +119,6 @@ kmap("n", "<leader>we", "<c-w>v<c-w>T", defaultOpts({ desc = "Clone the current 
 kmap("n", "<leader>wt", "<c-w>T", defaultOpts({ desc = "Move the current window to a new tab page" }))
 kmap("n", "<leader>x", ":MdCheckboxToggle<cr>", defaultOpts({ desc = "Toggle markdown checkbox" }))
 
--- close tab and go to previous
-local function close_tab()
-	if vim.fn.tabpagenr() < vim.fn.tabpagenr("$") and vim.fn.tabpagenr() > 1 then
-		vim.cmd("tabclose")
-		vim.cmd("normal gT")
-	elseif vim.fn.tabpagenr("$") > 1 then
-		vim.cmd("tabclose")
-	end
-end
-vim.api.nvim_create_user_command("CloseTab", close_tab, {})
-kmap("n", "<leader>tc", ":CloseTab<cr>", defaultOpts({ desc = "Close current tab" }))
 -- }}}
 
 -- packages {{{
@@ -195,14 +198,14 @@ require("lazy").setup({
 					builtin.oldfiles({ only_cwd = true })
 				end
 
-				vim.keymap.set("n", "<leader>sb", builtin.buffers, { desc = "Search [B]uffers" })
-				vim.keymap.set("n", "<leader>sd", builtin.diagnostics, { desc = "[S]earch [D]iagnostics" })
-				vim.keymap.set("n", "<leader>sf", builtin.find_files, { desc = "[S]earch [F]iles" })
-				vim.keymap.set("n", "<leader>sg", builtin.live_grep, { desc = "[S]earch by [G]rep" })
-				vim.keymap.set("n", "<leader>sh", builtin.help_tags, { desc = "[S]earch [H]elp" })
-				vim.keymap.set("n", "<leader>so", oldFiles, { desc = "Search [O]ld Files" })
-				vim.keymap.set("n", "<leader>sr", builtin.resume, { desc = "[S]earch [R]esume" })
-				vim.keymap.set("n", "<leader>sw", builtin.grep_string, { desc = "[S]earch current [W]ord" })
+				kmap("n", "<leader>sb", builtin.buffers, defaultOpts({ desc = "Search [B]uffers" }))
+				kmap("n", "<leader>sd", builtin.diagnostics, defaultOpts({ desc = "[S]earch [D]iagnostics" }))
+				kmap("n", "<leader>sf", builtin.find_files, defaultOpts({ desc = "[S]earch [F]iles" }))
+				kmap("n", "<leader>sg", builtin.live_grep, defaultOpts({ desc = "[S]earch by [G]rep" }))
+				kmap("n", "<leader>sh", builtin.help_tags, defaultOpts({ desc = "[S]earch [H]elp" }))
+				kmap("n", "<leader>so", oldFiles, defaultOpts({ desc = "Search [O]ld Files" }))
+				kmap("n", "<leader>sr", builtin.resume, defaultOpts({ desc = "[S]earch [R]esume" }))
+				kmap("n", "<leader>sw", builtin.grep_string, defaultOpts({ desc = "[S]earch current [W]ord" }))
 			end,
 		},
 		-- }}}
@@ -221,9 +224,8 @@ require("lazy").setup({
 			-- Main LSP Configuration
 			"neovim/nvim-lspconfig",
 			dependencies = {
-				{ "williamboman/mason.nvim", config = true }, -- NOTE: Must be loaded before dependants
-				"williamboman/mason-lspconfig.nvim",
-				"WhoIsSethDaniel/mason-tool-installer.nvim",
+				{ "mason-org/mason.nvim", config = true }, -- NOTE: Must be loaded before dependants
+				"mason-org/mason-lspconfig.nvim",
 				{ "j-hui/fidget.nvim", opts = {} },
 				"hrsh7th/cmp-nvim-lsp",
 			},
@@ -233,7 +235,7 @@ require("lazy").setup({
 					callback = function(event)
 						local map = function(keys, func, desc, mode)
 							mode = mode or "n"
-							vim.keymap.set(mode, keys, func, { buffer = event.buf, desc = "LSP: " .. desc })
+							kmap(mode, keys, func, defaultOpts({ buffer = event.buf, desc = "LSP: " .. desc }))
 						end
 
 						map("<leader>ca", vim.lsp.buf.code_action, "[C]ode [A]ction", { "n", "x" })
@@ -272,16 +274,9 @@ require("lazy").setup({
 
 				require("mason").setup()
 
-				local ensure_installed = vim.tbl_keys(servers or {})
-				vim.list_extend(ensure_installed, {
-					"stylua",
-					"eslint_d",
-					"prettierd",
-				})
-				require("mason-tool-installer").setup({ ensure_installed = ensure_installed })
-
 				require("mason-lspconfig").setup({
-					ensure_installed = {},
+					ensure_installed = vim.tbl_keys(servers or {}),
+					auto_update = true,
 					automatic_enable = true,
 					handlers = {
 						function(server_name)
@@ -295,50 +290,7 @@ require("lazy").setup({
 			end,
 		},
 		-- }}}
-		-- autoformat {{{
-		{
-			"stevearc/conform.nvim",
-			event = { "BufWritePre" },
-			cmd = { "ConformInfo" },
-			keys = {
-				{
-					"<leader>f",
-					function()
-						require("conform").format({ async = true, lsp_format = "fallback" })
-					end,
-					mode = "",
-					desc = "[F]ormat buffer",
-				},
-			},
-			opts = {
-				notify_on_error = false,
-				format_on_save = function(bufnr)
-					local disable_filetypes = { c = true, cpp = true }
-					local lsp_format_opt
-					if disable_filetypes[vim.bo[bufnr].filetype] then
-						lsp_format_opt = "never"
-					else
-						lsp_format_opt = "fallback"
-					end
-					return {
-						timeout_ms = 500,
-						lsp_format = lsp_format_opt,
-					}
-				end,
-				formatters_by_ft = {
-					css = { "prettierd" },
-					html = { "prettierd" },
-					javascript = { "eslint_d", "prettierd" },
-					javascriptreact = { "eslint_d", "prettierd" },
-					lua = { "stylua" },
-					scss = { "prettierd" },
-					typescript = { "eslint_d", "prettierd" },
-					typescriptreact = { "eslint_d", "prettierd" },
-				},
-			},
-		},
-		-- }}}
-		-- autocompletion {{{
+		-- completion {{{
 		{
 			"hrsh7th/nvim-cmp",
 			event = "InsertEnter",
@@ -399,7 +351,62 @@ require("lazy").setup({
 			end,
 		},
 		-- }}}
-		-- linting {{{
+		-- lint/format {{{
+		{
+
+			"WhoIsSethDaniel/mason-tool-installer.nvim",
+			config = function()
+				require("mason-tool-installer").setup({
+					ensure_installed = {
+						"stylua",
+						"eslint_d",
+						"prettierd",
+					},
+					auto_update = true,
+				})
+			end,
+		},
+		{
+			"stevearc/conform.nvim",
+			event = { "BufWritePre" },
+			cmd = { "ConformInfo" },
+			keys = {
+				{
+					"<leader>f",
+					function()
+						require("conform").format({ async = true, lsp_format = "fallback" })
+					end,
+					mode = "",
+					desc = "[F]ormat buffer",
+				},
+			},
+			opts = {
+				notify_on_error = false,
+				format_on_save = function(bufnr)
+					local disable_filetypes = { c = true, cpp = true }
+					local lsp_format_opt
+					if disable_filetypes[vim.bo[bufnr].filetype] then
+						lsp_format_opt = "never"
+					else
+						lsp_format_opt = "fallback"
+					end
+					return {
+						timeout_ms = 500,
+						lsp_format = lsp_format_opt,
+					}
+				end,
+				formatters_by_ft = {
+					css = { "prettierd" },
+					html = { "prettierd" },
+					javascript = { "eslint_d", "prettierd" },
+					javascriptreact = { "eslint_d", "prettierd" },
+					lua = { "stylua" },
+					scss = { "prettierd" },
+					typescript = { "eslint_d", "prettierd" },
+					typescriptreact = { "eslint_d", "prettierd" },
+				},
+			},
+		},
 		{
 			"mfussenegger/nvim-lint",
 			event = { "BufReadPre", "BufNewFile" },
@@ -555,25 +562,9 @@ require("lazy").setup({
 			config = true,
 			keys = { { "<leader>ut", "<cmd>lua require('undotree').toggle()<cr>" } },
 		},
-		{ "nvim-lualine/lualine.nvim", dependencies = { "nvim-tree/nvim-web-devicons" }, config = {} },
-		{
-			"sindrets/diffview.nvim",
-			config = function()
-				kmap("n", "<leader>gd", ":DiffviewOpen<cr>", defaultOpts({ desc = "Open git diff in new tab" }))
-			end,
-		},
-		{
-			"tpope/vim-fugitive",
-			config = function()
-				kmap(
-					"n",
-					"<leader>gl",
-					":tab Git log %<cr>",
-					defaultOpts({ desc = "Open git log of current file in new tab" })
-				)
-				kmap("n", "<leader>gs", ":tab Git<cr>", defaultOpts({ desc = "Open git status in new tab" }))
-			end,
-		},
+		{ "nvim-lualine/lualine.nvim", dependencies = { "nvim-tree/nvim-web-devicons" }, config = true },
+		{ "sindrets/diffview.nvim" },
+		{ "tpope/vim-fugitive" },
 		{ "windwp/nvim-autopairs", event = "InsertEnter", config = true },
 		"jremmen/vim-ripgrep",
 		"nimbus117/markdown.vim",
@@ -589,48 +580,48 @@ require("lazy").setup({
 -- }}}
 
 -- autocmds {{{
-local customGroup = vim.api.nvim_create_augroup("Custom", {
+local miscGroup = vim.api.nvim_create_augroup("Misc", {
 	clear = true,
 })
 
 vim.api.nvim_create_autocmd({ "BufWinEnter" }, {
 	desc = "Return the cursor to where it was the last time the file was closed",
-	group = customGroup,
+	group = miscGroup,
 	pattern = "*",
 	command = 'silent! normal! g`"zv',
 })
 
 vim.api.nvim_create_autocmd({ "BufReadPre", "FileReadPre" }, {
 	desc = "Enbale folds using the marker method in certain files",
-	group = customGroup,
+	group = miscGroup,
 	pattern = { "init.lua", "zshrc", "vimrc", "tmux.conf", "screenrc" },
 	command = "setlocal foldmethod=marker",
 })
 
 vim.api.nvim_create_autocmd({ "FileType" }, {
 	desc = "Don't insert comment leader when pressing o or O in normal mode",
-	group = customGroup,
+	group = miscGroup,
 	pattern = "*",
 	command = "set formatoptions-=o",
 })
 
 vim.api.nvim_create_autocmd({ "FileType" }, {
 	desc = "Enable spell checking on certain file types",
-	group = customGroup,
+	group = miscGroup,
 	pattern = { "markdown", "gitcommit" },
 	command = "setlocal spell",
 })
 
 vim.api.nvim_create_autocmd({ "BufWinEnter", "InsertLeave", "VimEnter", "WinEnter" }, {
 	desc = "Handle enabling cursorline",
-	group = customGroup,
+	group = miscGroup,
 	pattern = "*",
 	command = "setlocal cursorline",
 })
 
 vim.api.nvim_create_autocmd({ "InsertEnter", "WinLeave" }, {
 	desc = "Handle disabling cursorline",
-	group = customGroup,
+	group = miscGroup,
 	pattern = "*",
 	command = "setlocal nocursorline",
 })
