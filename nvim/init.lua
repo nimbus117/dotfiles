@@ -36,8 +36,6 @@ vim.g.netrw_list_hide = ".swp$"
 
 vim.o.pumheight = 10
 vim.o.updatetime = 250
-
-vim.diagnostic.config({ virtual_text = false })
 -- }}}
 
 -- key mappings {{{
@@ -248,13 +246,6 @@ require("lazy").setup({
 						map("gr", require("telescope.builtin").lsp_references, "[G]oto [R]eferences")
 					end,
 				})
-
-				-- Change diagnostic symbols in the sign column (gutter)
-				local signs = { Error = "", Warn = "", Hint = "", Info = "" }
-				for type, icon in pairs(signs) do
-					local hl = "DiagnosticSign" .. type
-					vim.fn.sign_define(hl, { text = icon, texthl = hl, numhl = hl })
-				end
 
 				local capabilities = vim.lsp.protocol.make_client_capabilities()
 				capabilities =
@@ -521,6 +512,42 @@ require("lazy").setup({
 			end,
 		},
 		-- }}}
+		-- inline diagnostics {{{
+		{
+			"rachartier/tiny-inline-diagnostic.nvim",
+			event = "VeryLazy",
+			priority = 1000,
+			config = function()
+				require("tiny-inline-diagnostic").setup({
+					preset = "powerline",
+					options = {
+						show_source = {
+							enabled = true, -- Enable showing source names
+							if_many = true, -- Only show source if multiple sources exist for the same diagnostic
+						},
+						multilines = {
+							enabled = true,
+							always_show = true,
+							severity = { vim.diagnostic.severity.ERROR },
+						},
+					},
+				})
+
+				vim.diagnostic.config({
+					virtual_text = false,
+					severity_sort = true,
+					signs = {
+						text = {
+							[vim.diagnostic.severity.ERROR] = "● ",
+							[vim.diagnostic.severity.WARN] = "● ",
+							[vim.diagnostic.severity.INFO] = "● ",
+							[vim.diagnostic.severity.HINT] = "● ",
+						},
+					},
+				})
+			end,
+		},
+		-- }}}
 		-- misc {{{
 		{
 			"jiaoshijie/undotree",
@@ -578,15 +605,6 @@ vim.api.nvim_create_autocmd({ "BufReadPre", "FileReadPre" }, {
 	group = customGroup,
 	pattern = { "init.lua", "zshrc", "vimrc", "tmux.conf", "screenrc" },
 	command = "setlocal foldmethod=marker",
-})
-
-vim.api.nvim_create_autocmd({ "CursorHold" }, {
-	desc = "Show line diagnostics on cursor hold",
-	group = customGroup,
-	pattern = "*",
-	callback = function()
-		vim.diagnostic.open_float(nil, { focus = false })
-	end,
 })
 
 vim.api.nvim_create_autocmd({ "FileType" }, {
