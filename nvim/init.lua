@@ -24,6 +24,8 @@ local set = vim.opt
 
 set.diffopt = set.diffopt + "vertical"
 set.foldenable = false
+set.foldmethod = "expr"
+set.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 set.laststatus = 2
 set.linebreak = true
 set.listchars = { space = "·", tab = "» ", eol = "¬", nbsp = "␣" }
@@ -391,7 +393,7 @@ require("lazy").setup({
 						lsp_format_opt = "fallback"
 					end
 					return {
-						timeout_ms = 500,
+						timeout_ms = 1000,
 						lsp_format = lsp_format_opt,
 					}
 				end,
@@ -433,38 +435,11 @@ require("lazy").setup({
 		-- }}}
 		-- treesitter {{{
 		{
-			"nvim-treesitter/nvim-treesitter",
-			build = ":TSUpdate",
-			main = "nvim-treesitter.config",
+			"romus204/tree-sitter-manager.nvim",
+			dependencies = {}, -- tree-sitter CLI must be installed system-wide
 			config = function()
-				vim.wo.foldmethod = "expr"
-				vim.wo.foldexpr = "v:lua.vim.treesitter.foldexpr()"
-
-				require("nvim-treesitter.config").setup({
-					install_dir = vim.fn.stdpath("data") .. "/site",
-					modules = {},
-					ensure_installed = {
-						"css",
-						"html",
-						"javascript",
-						"json",
-						"lua",
-						"luadoc",
-						"markdown",
-						"markdown_inline",
-						"scss",
-						"tsx",
-						"typescript",
-						"yaml",
-					},
-					sync_install = false,
-					auto_install = false,
-					ignore_install = {},
-					highlight = {
-						enable = true,
-						additional_vim_regex_highlighting = { "ruby" },
-					},
-					indent = { enable = true, disable = { "ruby" } },
+				require("tree-sitter-manager").setup({
+					auto_install = true,
 				})
 			end,
 		},
