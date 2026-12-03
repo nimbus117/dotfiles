@@ -1,5 +1,8 @@
 # Dev Environment Setup
 
+Mac
+---
+
 ### brew
 ```
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
@@ -14,8 +17,10 @@ highlight \
 neovim \
 ranger \
 ripgrep \
+rustup \
 tmux \
 tree \
+install tree-sitter-cli \
 wget \
 zsh
 ```
