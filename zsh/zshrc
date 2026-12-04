@@ -185,13 +185,14 @@ notes() {
   nvim "$notes_root/$note.md" -c "cd $notes_root"
 }
 
-# Autocomplete for notes
+# Autocomplete for notes (1 argument only)
 _notes() {
+  (( CURRENT == 2 )) || return 0
+
   local notes_root="${NOTES_ROOT:-$HOME/notes}"
   [[ -d "$notes_root" ]] || return 1
 
   local -a notes_list=("$notes_root"/*.md(N:t:r))
-
   _describe 'notes' notes_list
 }
 
