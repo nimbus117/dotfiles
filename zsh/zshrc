@@ -172,31 +172,30 @@ newTmuxDevSession() {
   fi
 }
 
-# open notes in nvim {{{
-notesRoot=$HOME/notes
+# Open notes in nvim
 notes() {
-  if [ -d $notesRoot ]; then
-    [ -z "$1" ] && 1=notes
-    nvim $notesRoot/$1.md -c "cd $notesRoot"
-  else
-    echo "create directory $notesRoot"
+  local notes_root="${NOTES_ROOT:-$HOME/notes}"
+
+  if [[ ! -d "$notes_root" ]]; then
+    echo "Directory not found: $notes_root" >&2
+    return 1
   fi
+
+  local note="${1:-notes}"
+  nvim "$notes_root/$note.md" -c "cd $notes_root"
 }
 
-# autocomplete for above notes function
-function _notes(){
-  if [ -d $notesRoot ]; then
-    local state 
-    _arguments '1:notes:->notesRoot'
-    case $state in
-      notesRoot)
-        _describe 'notes' "($((cd $notesRoot && ls *.md) | sed 's/\.md$//'))"
-        ;;
-    esac
-  fi
+# Autocomplete for notes
+_notes() {
+  local notes_root="${NOTES_ROOT:-$HOME/notes}"
+  [[ -d "$notes_root" ]] || return 1
+
+  local -a notes_list=("$notes_root"/*.md(N:t:r))
+
+  _describe 'notes' notes_list
 }
+
 compdef _notes notes
-#}}}
 #}}}
 
 ## key bindings {{{
