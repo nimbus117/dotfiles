@@ -20,7 +20,7 @@ ripgrep \
 rustup \
 tmux \
 tree \
-install tree-sitter-cli \
+tree-sitter-cli \
 wget \
 zsh
 ```
