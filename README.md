@@ -3,6 +3,11 @@
 Mac
 ---
 
+### command line tools
+```
+xcode-select --install
+```
+
 ### brew
 ```
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
@@ -28,8 +33,6 @@ zsh
 ### iterm2
 ```
 brew install --cask iterm2
-```
-```
 wget -P $TMPDIR https://raw.githubusercontent.com/catppuccin/iterm/refs/heads/main/colors/catppuccin-mocha.itermcolors
 open "$TMPDIR"catppuccin-mocha.itermcolors
 ```
@@ -41,18 +44,13 @@ sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/too
 
 ### tmux plugin manager
 ```
+mkdir -p ~/.tmux/plugin
 git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
 ```
-`prefix + I` to install.
 
 ### powerlevel10k
 ```
 git clone https://github.com/romkatv/powerlevel10k.git $ZSH_CUSTOM/themes/powerlevel10k
-```
-
-### link dotfiles
-```
-./link.sh
 ```
 
 ### install meslo nerd font patched for powerlevel10k
@@ -60,17 +58,30 @@ git clone https://github.com/romkatv/powerlevel10k.git $ZSH_CUSTOM/themes/powerl
 p10k configure
 ```
 
+### clone dotfiles
+```
+git clone https://github.com/nimbus117/dotfiles.git
+./link.sh
+```
+
 ### bat colorscheme
 ```
-mkdir -p "$(cat --config-dir)/themes"
-wget -P "$(cat --config-dir)/themes" https://github.com/catppuccin/bat/raw/main/themes/Catppuccin%20Mocha.tmTheme
-cat cache --build
+mkdir -p "$(bat --config-dir)/themes"
+wget -P "$(bat --config-dir)/themes" https://github.com/catppuccin/bat/raw/main/themes/Catppuccin%20Mocha.tmTheme
+bat cache --build
 ```
 
 ### install nvm
 ```
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash
+nvm install --lts
 ```
+
+### Final steps
+Exit and restart the terminal / log out and back in
+Run tmux and install packages `prefix + I`
+Open nvim and plugins should automatically install
+Copy gitconfigUser snippet from `git/gitconfig` and fill in name and email
 
 Linux
 -----
@@ -79,7 +90,7 @@ Exceptions to the above on Linux
 
 ### packages
 
-Use package manager instead of brew for above except:
+Use package manager instead of brew `sudo apt install bat build-essential curl git highlight ranger ripgrep tmux tree zsh`:
 
 - rustup - `curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh`
 
@@ -94,6 +105,8 @@ Use alacritty terminal instead of iterm
 
 - catppuccin `curl -LO --output-dir ~/.config/alacritty https://github.com/catppuccin/alacritty/raw/main/catppuccin-mocha.toml`
 
-- download Meslo font from [here](https://www.nerdfonts.com/font-downloads) and install `MesloLGSNerdFontMono-Bold.ttf`, `MesloLGSNerdFontMono-BoldItalic.ttf`, `MesloLGSNerdFontMono-Italic.ttf`, `MesloLGSNerdFontMono-Regular.ttf` 
+- download Meslo font from [here](https://www.nerdfonts.com/font-downloads) and install `MesloLGSNerdFontMono-*.ttf` 
 
-- uncomment alacritty config in `link.sh`
+### bat colorscheme
+
+Change bat to batcat in above commands

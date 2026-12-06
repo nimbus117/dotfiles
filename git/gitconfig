@@ -20,6 +20,8 @@
   path = ~/.gitconfigUser
 
 ; add to ~/.gitconfigUser
+
+; vim:ft=gitconfig
 ; [user]
 ;   name = xxxxx
 ;   email = xxxxx@yyyyy.com
