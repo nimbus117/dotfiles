@@ -1,0 +1,29 @@
+# Import
+general.import = [
+  "~/.config/alacritty/catppuccin-mocha.toml"
+]
+
+# Window
+[window]
+decorations = "None"
+dynamic_padding = true
+
+# Font
+[font.bold]
+family = "MesloLGS Nerd Font Mono"
+style = "Bold"
+
+[font.italic]
+family = "MesloLGS Nerd Font Mono"
+style = "Italic"
+
+[font.bold_italic]
+family = "MesloLGS Nerd Font Mono"
+style = "Bold Italic"
+
+[font.normal]
+family = "MesloLGS Nerd Font Mono"
+style = "Regular"
+
+[font]
+size = 13.1

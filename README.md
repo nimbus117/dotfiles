@@ -43,6 +43,7 @@ sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/too
 ```
 git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
 ```
+`prefix + I` to install.
 
 ### powerlevel10k
 ```
@@ -61,12 +62,38 @@ p10k configure
 
 ### bat colorscheme
 ```
-mkdir -p "$(bat --config-dir)/themes"
-wget -P "$(bat --config-dir)/themes" https://github.com/catppuccin/bat/raw/main/themes/Catppuccin%20Mocha.tmTheme
-bat cache --build
+mkdir -p "$(cat --config-dir)/themes"
+wget -P "$(cat --config-dir)/themes" https://github.com/catppuccin/bat/raw/main/themes/Catppuccin%20Mocha.tmTheme
+cat cache --build
 ```
 
 ### install nvm
 ```
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash
 ```
+
+Linux
+-----
+
+Exceptions to the above on Linux
+
+### packages
+
+Use package manager instead of brew for above except:
+
+- rustup - `curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh`
+
+- nvim - download latest [here](https://github.com/neovim/neovim) and add to PATH
+
+- tree-sitter-cli download latest [here](https://github.com/tree-sitter/tree-sitter) and add to PATH
+
+
+### alacritty
+
+Use alacritty terminal instead of iterm
+
+- catppuccin `curl -LO --output-dir ~/.config/alacritty https://github.com/catppuccin/alacritty/raw/main/catppuccin-mocha.toml`
+
+- download Meslo font from [here](https://www.nerdfonts.com/font-downloads) and install `MesloLGSNerdFontMono-Bold.ttf`, `MesloLGSNerdFontMono-BoldItalic.ttf`, `MesloLGSNerdFontMono-Italic.ttf`, `MesloLGSNerdFontMono-Regular.ttf` 
+
+- uncomment alacritty config in `link.sh`

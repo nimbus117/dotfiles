@@ -26,3 +26,7 @@ ln -fsv "$(pwd)/ranger/rc.conf" "$HOME/.config/ranger/rc.conf"
 mkdir -p "$HOME/.config/nvim"
 ln -fsv "$(pwd)/nvim/init.lua" "$HOME/.config/nvim/init.lua"
 ln -fsvn "$(pwd)/nvim/lua" "$HOME/.config/nvim/lua"
+
+# alacritty conf
+# mkdir -p "$HOME/.config/alacritty"
+# ln -fsv "$(pwd)/alacritty/alacritty.toml" "$HOME/.config/alacritty/alacritty.toml"
