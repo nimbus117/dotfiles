@@ -27,3 +27,8 @@ style = "Regular"
 
 [font]
 size = 13.1
+
+[keyboard]
+bindings = [
+  { key = "N", mods = "Control|Shift", action = "CreateNewWindow" }
+]
