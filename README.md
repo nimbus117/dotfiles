@@ -53,9 +53,9 @@ git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
 git clone https://github.com/romkatv/powerlevel10k.git $ZSH_CUSTOM/themes/powerlevel10k
 ```
 
-### install meslo nerd font patched for powerlevel10k
+### install RobotoMono font
 ```
-p10k configure
+https://github.com/ryanoasis/nerd-fonts/releases/download/v3.5.1/RobotoMono.zip
 ```
 
 ### clone dotfiles
@@ -105,7 +105,6 @@ Use alacritty terminal instead of iterm
 
 - catppuccin `curl -LO --output-dir ~/.config/alacritty https://github.com/catppuccin/alacritty/raw/main/catppuccin-mocha.toml`
 
-- download Meslo font from [here](https://www.nerdfonts.com/font-downloads) and install `MesloLGSNerdFontMono-*.ttf` 
 
 ### bat colorscheme
 

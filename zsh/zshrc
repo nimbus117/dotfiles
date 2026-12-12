@@ -134,7 +134,7 @@ fi
 ## functions {{{
 
 # get the weather
-weather() { curl -s 'wttr.in/'${1:-'edinburgh'} | less }
+weather() { curl -s 'wttr.in/'${1:-'ballysadare'} | less }
 
 # cheat.sh
 cheat() { curl -s "https://cheat.sh/"$1 | less }
@@ -224,6 +224,9 @@ bindkey -M vicmd "^V" edit-command-line
 #}}}
 
 ## misc {{{
+
+# combine zero-length combining characters
+setopt COMBINING_CHARS
 
 # bat (cat replacement)
 export BAT_THEME='Catppuccin Mocha'
