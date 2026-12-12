@@ -53,9 +53,9 @@ git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
 git clone https://github.com/romkatv/powerlevel10k.git $ZSH_CUSTOM/themes/powerlevel10k
 ```
 
-### install RobotoMono font
+### automatically install meslo nerd font in iTerm2
 ```
-https://github.com/ryanoasis/nerd-fonts/releases/download/v3.5.1/RobotoMono.zip
+p10k configure
 ```
 
 ### clone dotfiles
@@ -101,10 +101,18 @@ Use package manager instead of brew `sudo apt install bat build-essential curl g
 
 ### alacritty
 
-Use alacritty terminal instead of iterm
+Use alacritty terminal instead of iterm2
+```
+sudo apt install alacritty
 
-- catppuccin `curl -LO --output-dir ~/.config/alacritty https://github.com/catppuccin/alacritty/raw/main/catppuccin-mocha.toml`
+mkdir -p ~/.config/alacritty
+curl -LO --output-dir ~/.config/alacritty https://github.com/catppuccin/alacritty/raw/main/catppuccin-mocha.toml
 
+cd ~/.local/share/fonts
+wget https://github.com/ryanoasis/nerd-fonts/releases/download/v3.5.1/RobotoMono.zip
+unzip RobotoMono.zip -d RobotoMono
+rm RobotoMono.zip
+```
 
 ### bat colorscheme
 
