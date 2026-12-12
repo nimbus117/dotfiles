@@ -55,6 +55,7 @@ kmap("n", "<leader>ss", ":source .vimsess<cr>", default_opts({ desc = "Source th
 kmap("n", "<leader>tc", closeTab, default_opts({ desc = "Close current tab" }))
 kmap("n", "<leader>tn", ":tabnew<cr>", default_opts({ desc = "Open new tab" }))
 kmap("n", "<leader>to", ":tabonly<cr>", default_opts({ desc = "Close all other tabs" }))
+kmap("n", "<leader>ut", ":lua require('undotree').toggle()<cr>", default_opts({ desc = "Toggle undotree" }))
 kmap("n", "<leader>w", "<c-w>", default_opts({ desc = "Same as CTRL-w" }))
 kmap("n", "<leader>we", "<c-w>v<c-w>T", default_opts({ desc = "Clone the current window in a new tab" }))
 kmap("n", "<leader>wt", "<c-w>T", default_opts({ desc = "Move the current window to a new tab page" }))
