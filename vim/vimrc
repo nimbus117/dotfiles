@@ -430,4 +430,3 @@ nnoremap <silent> <leader>> :MdHeaderIncrease<cr>
 nnoremap <silent> <leader>< :MdHeaderDecrease<cr>
 " }}}
 " }}}
-
