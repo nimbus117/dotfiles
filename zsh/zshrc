@@ -70,21 +70,9 @@ fi
 
 ## aliases {{{
 
-# hostname
-alias hn=hostname
-
-# properly clears the terminal
-alias cls='tput reset'
-
 # list directories
 alias l='ls -lh --group-directories-first'
 alias ll='ls -lAh --group-directories-first'
-
-# notes function
-alias n='notes'
-
-# exit
-alias :q='exit'
 
 # always turn colorization on
 alias tree='tree -C'
